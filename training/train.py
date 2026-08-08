@@ -92,8 +92,8 @@ model = LogisticRegression(C=10)
 model.fit(x_train, y_train)
 
 # Save the trained model and vectorizer to disk for later use in the FastAPI app
-# joblib.dump(model, "ticket_classifier_model.pkl")
-# joblib.dump(vectorizer, "ticket_classifier_vectorizer.pkl")
+joblib.dump(model, "ticket_classifier_model.pkl")
+joblib.dump(vectorizer, "ticket_classifier_vectorizer.pkl")
 
 # Evaluate the model
 y_pred = model.predict(x_test)
@@ -103,9 +103,11 @@ print(f"Model Accuracy: {accuracy:.2f}")
 print("Classification Report:")
 print(classification_report(y_test, y_pred, zero_division=0))
 
-user_text = input("Enter your ticket text: ")
-new_vec = vectorizer.transform([user_text])
 
-predict_category = model.predict(new_vec)[0]
+# Test
+# user_text = input("Enter your ticket text: ")
+# new_vec = vectorizer.transform([user_text])
 
-print("Predict Category: ", predict_category)
+# predict_category = model.predict(new_vec)[0]
+
+# print("Predict Category: ", predict_category)
